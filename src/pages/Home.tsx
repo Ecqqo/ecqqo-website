@@ -5,6 +5,7 @@ import { Features } from "../components/Features";
 import { HeroChat } from "../components/HeroChat";
 import { Check, Plus, Ticks } from "../components/Icon";
 import { Layout } from "../components/Layout";
+import { reveal } from "../components/reveal";
 import { WhatsAppLink, whatsappNumber } from "../components/WhatsAppLink";
 import { useLocale } from "../i18n/locale";
 
@@ -58,24 +59,24 @@ export function Home() {
 
         <section className="sec" id="what">
           <div className="wrap">
-            <h2 data-reveal>{t.modes.title}</h2>
+            <h2 ref={reveal}>{t.modes.title}</h2>
             <Features />
           </div>
         </section>
 
         <section className="sec calc-sec" id="calculator">
           <div className="wrap">
-            <h2 data-reveal>{t.calculator.title}</h2>
+            <h2 ref={reveal}>{t.calculator.title}</h2>
             <Calculator />
           </div>
         </section>
 
         <section className="sec cc" id="showcase">
           <div className="wrap">
-            <h2 data-reveal>
+            <h2 ref={reveal}>
               {t.showcase.title} <span>{t.showcase.subtitle}</span>
             </h2>
-            <div className="cc-stage" data-reveal>
+            <div className="cc-stage" ref={reveal}>
               <Compare />
               <img className="hand" src="/illustrations/handover.webp" alt="" />
             </div>
@@ -84,14 +85,14 @@ export function Home() {
 
         <section className="priv" id="privacy">
           <div className="wrap">
-            <img className="art" src="/illustrations/lock.webp" alt="" data-reveal />
-            <div data-reveal>
+            <img className="art" src="/illustrations/lock.webp" alt="" ref={reveal} />
+            <div ref={reveal}>
               <h2>
                 {t.privacy.title} <span>{t.privacy.subtitle}</span>
               </h2>
               <ul>
                 {t.privacy.promises.map((promise, index) => (
-                  <li key={promise} data-reveal style={{ "--i": index + 2 } as CSSProperties}>
+                  <li key={promise} ref={reveal} style={{ "--i": index + 2 } as CSSProperties}>
                     <Check />
                     {promise}
                   </li>
@@ -107,10 +108,10 @@ export function Home() {
 
         <section className="sec price" id="pricing">
           <div className="wrap">
-            <h2 data-reveal>{t.pricing.title}</h2>
+            <h2 ref={reveal}>{t.pricing.title}</h2>
             <div className="plans">
               {t.pricing.plans.map((plan, index) => (
-                <article key={plan.name} className={`plan ${index === 1 ? "rec" : ""}`} data-reveal style={{ "--i": index } as CSSProperties}>
+                <article key={plan.name} className={`plan ${index === 1 ? "rec" : ""}`} ref={reveal} style={{ "--i": index } as CSSProperties}>
                   {index === 1 && <span className="rb">{t.pricing.recommended}</span>}
                   <h3>{plan.name}</h3>
                   <p className="who">{plan.audience}</p>
@@ -136,10 +137,10 @@ export function Home() {
 
         <section className="sec faq-sec" id="faq">
           <div className="wrap">
-            <h2 data-reveal>{t.faq.title}</h2>
+            <h2 ref={reveal}>{t.faq.title}</h2>
             <div className="faq">
               {t.faq.items.map((item, index) => (
-                <details key={item.q} data-reveal style={{ "--i": index } as CSSProperties}>
+                <details key={item.q} ref={reveal} style={{ "--i": index } as CSSProperties}>
                   <summary>
                     {item.q}
                     <i>
@@ -154,7 +155,7 @@ export function Home() {
         </section>
 
         <section className="final">
-          <div className="wrap" data-reveal>
+          <div className="wrap" ref={reveal}>
             <img src="/illustrations/final.webp" alt="" />
             <h2>{t.final.title}</h2>
             <WhatsAppLink className="btn big">{t.hero.cta}</WhatsAppLink>

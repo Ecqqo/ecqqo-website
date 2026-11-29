@@ -2,24 +2,6 @@ import { useEffect, type ReactNode } from "react";
 import { useLocale } from "../i18n/locale";
 import { WhatsAppLink, whatsappNumber } from "./WhatsAppLink";
 
-function useReveal() {
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add("in");
-          observer.unobserve(entry.target);
-        }
-      },
-      { rootMargin: "0px 0px -10% 0px" },
-    );
-    document.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
-    if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
-    return () => observer.disconnect();
-  }, []);
-}
-
 export function Layout({ children }: { children: ReactNode }) {
   const { locale, setLocale, t } = useLocale();
   const links = [
@@ -28,7 +10,9 @@ export function Layout({ children }: { children: ReactNode }) {
     ["/#faq", t.nav.faq],
     ["/contact", t.nav.contact],
   ];
-  useReveal();
+  useEffect(() => {
+    if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  }, []);
 
   return (
     <>

@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from "react";
 import { useLocale } from "../i18n/locale";
+import { reveal } from "./reveal";
 
 const soloPrice = 20;
 const hoursBack = (10 * 0.25 * 52) / 12;
@@ -11,7 +12,7 @@ export function Calculator() {
   const value = hoursBack * rate;
 
   return (
-    <div className="calc" data-reveal>
+    <div className="calc" ref={reveal}>
       <div className="calc-top">
         <label htmlFor="rate">{t.calculator.rate}</label>
         <output htmlFor="rate">

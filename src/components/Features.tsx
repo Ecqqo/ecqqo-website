@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useLocale } from "../i18n/locale";
 import type { Translation } from "../i18n/translations";
 import { Ticks } from "./Icon";
+import { reveal } from "./reveal";
 
 const modes = ["watch", "work"] as const;
 
@@ -137,17 +138,21 @@ export function Features() {
   const [selected, setSelected] = useState<Selection>(["watch", 0]);
   const [autoplay, setAutoplay] = useState(true);
   const [inView, setInView] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
   const row = useRef<HTMLDivElement>(null);
   const touchStart = useRef<number | null>(null);
   const tabs = modes.flatMap((mode) => t.modes[mode].features.map((_, index): Selection => [mode, index]));
   const position = tabs.findIndex(([mode, index]) => mode === selected[0] && index === selected[1]);
   const feature = t.modes[selected[0]].features[selected[1]];
 
-  useEffect(() => {
+  const root = useCallback((element: HTMLDivElement | null) => {
+    if (!element) return;
     const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.3 });
-    observer.observe(root.current!);
-    return () => observer.disconnect();
+    observer.observe(element);
+    const unreveal = reveal(element);
+    return () => {
+      observer.disconnect();
+      unreveal?.();
+    };
   }, []);
 
   useEffect(() => {
@@ -170,7 +175,7 @@ export function Features() {
   }
 
   return (
-    <div className="feat" ref={root} data-reveal onClick={() => setAutoplay(false)}>
+    <div className="feat" ref={root} onClick={() => setAutoplay(false)}>
       <div className="side" ref={row}>
         {modes.map((mode) => (
           <div key={mode} className="side-group">
