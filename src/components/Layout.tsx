@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from "react";
 import { useLocale } from "../i18n/locale";
-import { WhatsAppLink, whatsappNumber } from "./WhatsAppLink";
+import { WhatsAppLink } from "./WhatsAppLink";
 
 export function Layout({ children }: { children: ReactNode }) {
   const { locale, setLocale, t } = useLocale();
@@ -11,7 +11,7 @@ export function Layout({ children }: { children: ReactNode }) {
     ["/contact", t.nav.contact],
   ];
   useEffect(() => {
-    if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }, []);
 
   return (
@@ -22,7 +22,11 @@ export function Layout({ children }: { children: ReactNode }) {
             <img src="/logos/ecqqo-mark.png" alt="" />
             {t.brandName}
           </a>
-          <ul id="menu" popover="auto" onClick={(event) => event.currentTarget.hidePopover()}>
+          <ul
+            id="menu"
+            popover="auto"
+            onClick={(event) => event.currentTarget.matches(":popover-open") && event.currentTarget.hidePopover()}
+          >
             {links.map(([href, label]) => (
               <li key={href}>
                 <a href={href}>{label}</a>
@@ -64,32 +68,43 @@ export function Layout({ children }: { children: ReactNode }) {
             <div>
               <h3>{t.footer.product}</h3>
               <ul>
-                <li><a href="/#what">{t.nav.what}</a></li>
-                <li><a href="/#pricing">{t.nav.pricing}</a></li>
-                <li><a href="/#faq">{t.nav.faq}</a></li>
+                <li>
+                  <a href="/#what">{t.nav.what}</a>
+                </li>
+                <li>
+                  <a href="/#pricing">{t.nav.pricing}</a>
+                </li>
+                <li>
+                  <a href="/#faq">{t.nav.faq}</a>
+                </li>
               </ul>
             </div>
             <div>
               <h3>{t.footer.company}</h3>
               <ul>
-                <li><a href="/contact">{t.nav.contact}</a></li>
                 <li>
-                  <a href="tel:+12819445450">
-                    <bdi dir="ltr">{whatsappNumber}</bdi>
-                  </a>
+                  <a href="/contact">{t.footer.contact}</a>
                 </li>
               </ul>
             </div>
             <div>
               <h3>{t.footer.legal}</h3>
               <ul>
-                <li><a href="/privacy">{t.footer.privacy}</a></li>
-                <li><a href="/terms">{t.footer.terms}</a></li>
-                <li><a href="/data-deletion">{t.footer.dataDeletion}</a></li>
+                <li>
+                  <a href="/privacy">{t.footer.privacy}</a>
+                </li>
+                <li>
+                  <a href="/terms">{t.footer.terms}</a>
+                </li>
+                <li>
+                  <a href="/data-deletion">{t.footer.dataDeletion}</a>
+                </li>
               </ul>
             </div>
           </div>
-          <span className="copy" dir="ltr">© 2026 Ecqqo LLC</span>
+          <span className="copy" dir="ltr">
+            © 2026 Ecqqo LLC
+          </span>
         </div>
       </footer>
     </>

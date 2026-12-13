@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { Calculator } from "../components/Calculator";
 import { Compare } from "../components/Compare";
 import { Features } from "../components/Features";
-import { HeroChat } from "../components/HeroChat";
+import { LivePhone } from "../components/LivePhone";
 import { Check, Plus, Ticks } from "../components/Icon";
 import { Layout } from "../components/Layout";
 import { reveal } from "../components/reveal";
@@ -18,6 +18,7 @@ const integrations = [
 
 export function Home() {
   const { t } = useLocale();
+  const { sub } = t.hero;
 
   return (
     <Layout>
@@ -30,14 +31,25 @@ export function Home() {
                 <em>
                   {t.hero.title.highlight}
                   <svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M3 13 C 60 5, 120 6, 170 9 S 260 15, 297 6" pathLength={1} fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+                    <path
+                      d="M3 13 C 60 5, 120 6, 170 9 S 260 15, 297 6"
+                      pathLength={1}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="5"
+                      strokeLinecap="round"
+                    />
                   </svg>
                 </em>
                 {t.hero.title.after}
                 <Ticks label={t.hero.seen} />
               </span>
             </h1>
-            <p className="sub">{t.hero.sub}</p>
+            <p className="sub">
+              {sub.before}
+              <strong>{sub.highlight}</strong>
+              {sub.after}
+            </p>
             <WhatsAppLink className="btn big">{t.hero.cta}</WhatsAppLink>
             <p className="works">
               <span>{t.hero.worksWith}</span>
@@ -48,44 +60,46 @@ export function Home() {
               </span>
             </p>
           </div>
-          <div className="stage">
-            <img className="walker" src="/illustrations/hero.webp" alt="" />
-            <div className="phone">
-              <HeroChat />
-              <p className="phone-note">{t.chat.note}</p>
-            </div>
-          </div>
+          <LivePhone />
         </section>
 
         <section className="sec" id="what">
           <div className="wrap">
-            <h2 ref={reveal}>{t.modes.title}</h2>
+            <div className="section-title" ref={reveal}>
+              <h2>{t.modes.title}</h2>
+              <img src="/illustrations/phone-hand.webp" alt="" loading="lazy" />
+            </div>
             <Features />
           </div>
         </section>
 
         <section className="sec calc-sec" id="calculator">
           <div className="wrap">
-            <h2 ref={reveal}>{t.calculator.title}</h2>
-            <Calculator />
+            <img src="/illustrations/time.webp" alt="" width="1254" height="1254" loading="lazy" ref={reveal} />
+            <div>
+              <h2 ref={reveal}>{t.calculator.title}</h2>
+              <Calculator />
+            </div>
           </div>
         </section>
 
         <section className="sec cc" id="showcase">
           <div className="wrap">
-            <h2 ref={reveal}>
-              {t.showcase.title} <span>{t.showcase.subtitle}</span>
-            </h2>
+            <div className="section-title" ref={reveal}>
+              <h2>
+                {t.showcase.title} <span>{t.showcase.subtitle}</span>
+              </h2>
+              <img src="/illustrations/handover.webp" alt="" loading="lazy" />
+            </div>
             <div className="cc-stage" ref={reveal}>
               <Compare />
-              <img className="hand" src="/illustrations/handover.webp" alt="" />
             </div>
           </div>
         </section>
 
         <section className="priv" id="privacy">
           <div className="wrap">
-            <img className="art" src="/illustrations/lock.webp" alt="" ref={reveal} />
+            <img className="art" loading="lazy" src="/illustrations/lock.webp" alt="" ref={reveal} />
             <div ref={reveal}>
               <h2>
                 {t.privacy.title} <span>{t.privacy.subtitle}</span>
@@ -111,7 +125,12 @@ export function Home() {
             <h2 ref={reveal}>{t.pricing.title}</h2>
             <div className="plans">
               {t.pricing.plans.map((plan, index) => (
-                <article key={plan.name} className={`plan ${index === 1 ? "rec" : ""}`} ref={reveal} style={{ "--i": index } as CSSProperties}>
+                <article
+                  key={plan.name}
+                  className={`plan ${index === 1 ? "rec" : ""}`}
+                  ref={reveal}
+                  style={{ "--i": index } as CSSProperties}
+                >
                   {index === 1 && <span className="rb">{t.pricing.recommended}</span>}
                   <h3>{plan.name}</h3>
                   <p className="who">{plan.audience}</p>
@@ -155,13 +174,15 @@ export function Home() {
         </section>
 
         <section className="final">
+          <img src="/illustrations/sent.webp" alt="" loading="lazy" width="1254" height="1254" />
           <div className="wrap" ref={reveal}>
-            <img src="/illustrations/final.webp" alt="" />
-            <h2>{t.final.title}</h2>
-            <WhatsAppLink className="btn big">{t.hero.cta}</WhatsAppLink>
-            <a className="tel" href="tel:+12819445450">
-              <bdi dir="ltr">{whatsappNumber}</bdi>
-            </a>
+            <div>
+              <h2>{t.final.title}</h2>
+              <div className="final-contact">
+                <WhatsAppLink className="btn big">{t.hero.cta}</WhatsAppLink>
+                <bdi dir="ltr">{whatsappNumber}</bdi>
+              </div>
+            </div>
           </div>
         </section>
       </main>

@@ -1,16 +1,4 @@
-type ChatItem = {
-  kind: "me" | "ecqqo" | "voice" | "doc";
-  text: string;
-  time: string;
-  footer?: string;
-  detail?: string;
-};
-
-type Feature = { name: string; text: string; chat: ChatItem[] };
-
-type AlertIcon = "calendar" | "sign" | "doc" | "coffee" | "bill";
-
-type HeroMessage = {
+export type HeroMessage = {
   from: "me" | "ecqqo";
   lines: string[];
   quote?: { name: string; text: string };
@@ -18,31 +6,34 @@ type HeroMessage = {
   time: string;
 };
 
-type WaChat = {
-  name: string;
-  text: string;
-  time: string;
-  unread: number;
-  group?: boolean;
-  pinned?: boolean;
-  muted?: boolean;
-  mine?: boolean;
-  sender?: string;
-  avatar?: string;
-  typing?: boolean;
-  mention?: boolean;
-  missed?: boolean;
-  media?: "voice" | "photo" | "doc" | "poll";
-};
-
-const features = (list: Feature[]) => list;
-const waChats = (list: WaChat[]) => list;
-const groupMessages = (list: { from: string; text: string; time: string; kind?: "voice" | "photo" }[]) => list;
-const heroMessages = (list: HeroMessage[]) => list;
-const alertMessages = (list: { name: string; text: string; level: number; icon: AlertIcon }[]) => list;
-
+const englishMessages: HeroMessage[] = [
+  {
+    from: "ecqqo",
+    lines: ["Urgent message"],
+    quote: { name: "Omar Haddad", text: "Can we confirm Thursday’s call? I need to finalize the term sheet." },
+    time: "9:12 AM",
+  },
+  { from: "me", lines: ["Find 30 minutes on Thursday afternoon and invite him."], time: "9:13 AM" },
+  {
+    from: "ecqqo",
+    lines: ["I sent Omar an invite for Thursday, 2:00–2:30 PM."],
+    footer: "Event scheduled",
+    time: "9:13 AM",
+  },
+  { from: "me", lines: ["What’s left for today?"], time: "9:31 AM" },
+  {
+    from: "ecqqo",
+    lines: [
+      "Three things left today",
+      "• Send Sarah feedback on the board deck",
+      "• Sign the NDA from Legal",
+      "• Join the investor call at 4 PM",
+    ],
+    time: "9:31 AM",
+  },
+];
 const en = {
-  pageTitle: "Ecqqo | Your AI executive assistant in WhatsApp",
+  pageTitle: "Ecqqo | Your AI executive assistant on WhatsApp",
   brandName: "ecqqo",
   nav: {
     what: "What it does",
@@ -56,7 +47,12 @@ const en = {
   hero: {
     title: { before: "Never leave an important WhatsApp message ", highlight: "on read", after: "." },
     seen: "Seen",
-    sub: "Ecqqo helps executives and founders miss 90% fewer important messages by flagging them instantly, then getting the meeting booked, the email sent and the reminder set in one reply. Set up in 5 minutes.",
+    sub: {
+      before: "Ecqqo helps founders and executives miss ",
+      highlight: "90% fewer important messages",
+      after:
+        " by flagging them instantly. With one reply, you can book a meeting, send an email or set a reminder. Set up in 5 minutes.",
+    },
     cta: "Message Ecqqo on WhatsApp",
     worksWith: "Works with",
   },
@@ -65,232 +61,208 @@ const en = {
     status: "Business account",
     typing: "typing…",
     today: "Today",
-    from: "From",
-    note: "Accelerated for illustration.",
-    messages: heroMessages([
-      {
-        from: "ecqqo",
-        lines: ["I flagged an urgent WhatsApp message."],
-        quote: { name: "Omar Haddad", text: "Can we confirm Thursday's call? I need to lock the term sheet." },
-        time: "9:12 AM",
-      },
-      { from: "me", lines: ["Find 30 minutes with him Thursday afternoon and send the invite"], time: "9:13 AM" },
-      {
-        from: "ecqqo",
-        lines: ["Found Omar in your email. Booked Thu 2:00–2:30 PM and sent the invite to omar@gulfcapital.com."],
-        footer: "Event scheduled",
-        time: "9:13 AM",
-      },
-      { from: "me", lines: ["What needs me today?"], time: "9:31 AM" },
-      {
-        from: "ecqqo",
-        lines: ["3 things:", "• Reply to Sarah on the board deck", "• Sign the NDA from Legal", "• 4:00 PM investor call"],
-        time: "9:31 AM",
-      },
-    ]),
+    preview: "Sample conversation",
+    pause: "Pause",
+    play: "Play",
+    replay: "Replay",
+    read: "Transcript",
+    transcript: "Move today’s investor call from four to four thirty.",
+    messages: englishMessages,
   },
   modes: {
-    title: "Two in one assistant.",
+    title: "Two roles. One assistant.",
     watch: {
-      tab: "Watches for you",
-      features: features([
-        { name: "Urgent alerts", text: "Ecqqo reads your WhatsApp chats and interrupts you only when it matters.", chat: [] },
+      tab: "Keeps you informed",
+      features: [
+        {
+          name: "Urgent alerts",
+          text: "Ecqqo flags important WhatsApp Business messages. You set the sensitivity.",
+        },
         {
           name: "Briefings",
-          text: "A daily or weekly PDF report with a summary, highlights and action items, at the time you choose.",
-          chat: [
-            { kind: "ecqqo", text: "Good morning. Your weekly report is ready.", time: "7:30 AM" },
-            { kind: "doc", text: "Weekly report", detail: "PDF · 2 pages", time: "7:30 AM" },
-          ],
+          text: "Get a morning briefing or weekly review on WhatsApp, with the details in a PDF.",
         },
         {
           name: "Your day",
-          text: "Ask what needs you and get one straight answer from across your inbox, calendar and chats.",
-          chat: [
-            { kind: "me", text: "What needs me today?", time: "1:05 PM" },
-            {
-              kind: "ecqqo",
-              text: "Three things:\n• Board prep at 2 PM. The deck is still in draft\n• Jane Chen needs the cap table by Friday\n• Acme renewal is waiting on legal's redlines",
-              time: "1:05 PM",
-            },
-          ],
+          text: "Ask what needs your attention across your email, calendar and WhatsApp chats.",
         },
-      ]),
+      ],
     },
     work: {
-      tab: "Works for you",
-      features: features([
-        {
-          name: "Calendar",
-          text: "Tell Ecqqo who and when.",
-          chat: [
-            { kind: "me", text: "Move my 4:30 with Sarah to tomorrow morning", time: "3:12 PM" },
-            { kind: "ecqqo", text: "Moved to Fri 10:00–10:30 AM. Sarah has the new invite.", footer: "Event updated", time: "3:12 PM" },
-          ],
-        },
+      tab: "Gets things done",
+      features: [
+        { name: "Calendar", text: "Ask Ecqqo to find a free slot on your calendar and send an invite." },
         {
           name: "Email",
-          text: "Search your inbox, or reply in your own words.",
-          chat: [
-            { kind: "me", text: "Reply to Priya that we're good to sign Friday", time: "11:40 AM" },
-            {
-              kind: "ecqqo",
-              text: "Found Priya Shah in your email. Replied on “Re: Order form” to priya@northwind.com: we're good to sign Friday.",
-              footer: "Email sent",
-              time: "11:40 AM",
-            },
-          ],
+          text: "Find a message or send an email from your connected account, right from WhatsApp.",
         },
         {
           name: "Reminders",
-          text: "Set a reminder in plain words.",
-          chat: [
-            { kind: "me", text: "Remind me at 5 to call Omar", time: "2:20 PM" },
-            { kind: "ecqqo", text: "Done. I'll remind you at 5:00 PM.", footer: "Reminder set", time: "2:20 PM" },
-          ],
+          text: "Tell Ecqqo what to remind you about and when. It’ll message you on WhatsApp.",
         },
         {
           name: "Voice & photos",
-          text: "Send a voice note, a photo or a screenshot instead of typing.",
-          chat: [
-            { kind: "voice", text: "0:07", time: "9:02 AM" },
-            {
-              kind: "ecqqo",
-              text: "Moved the investor sync to Thursday 10 AM and emailed Mark.",
-              footer: "Event updated · Email sent",
-              time: "9:02 AM",
-            },
-          ],
+          text: "Say what you need in a voice note, or send a photo or screenshot and ask about it.",
         },
-      ]),
+      ],
     },
+    report: [
+      {
+        label: "Decision",
+        text: "Approve the two hires or wait until January? The team needs an answer at the 11 AM review.",
+      },
+      { label: "Deadline", text: "Sign the revised proposal by 11 AM so Sarah can send it to the client." },
+      { label: "On your calendar", text: "Board prep at 2:30 PM. Investor call at 4 PM." },
+    ],
+    day: "What’s changed since my morning briefing?",
+    list: [
+      "Omar needs a time for today’s call before he can finalize the term sheet.",
+      "Legal sent the NDA for signature today.",
+      "Sarah emailed the slides for your 2:30 PM meeting.",
+    ],
+    calendar: {
+      request: "Find 30 minutes tomorrow morning for a check-in with Sarah Chen and send her an invite.",
+      answer: "Booked for 10 AM. I sent the invite to sarah@example.com.",
+      subject: "Check-in with Sarah Chen",
+      detail: "Friday, Nov 13 · 10:00–10:30 AM",
+    },
+    email: {
+      request: "Email Priya Shah to confirm we’re ready to sign on Friday.",
+      answer: "Sent to priya@example.com.",
+      subject: "Signing on Friday",
+      detail: "Hi Priya, we’re all set to sign on Friday.",
+    },
+    reminder: {
+      request: "Remind me to call Omar at 5 PM today.",
+      answer: "I’ll remind you here at 5 PM.",
+      subject: "Call Omar",
+      detail: "Today · 5:00 PM",
+    },
+    voice: {
+      answer: "Moved the investor call to 4:30 PM today.",
+      subject: "Investor call",
+      detail: "Thursday, Nov 12 · 4:30 PM",
+    },
+    sent: "Sent",
+    updated: "Calendar updated",
+    scheduled: "Reminder set",
   },
   alerts: {
-    sensitivity: "Sensitivity",
-    levels: ["Minimal", "Moderate", "Most"],
+    sensitivity: "Alert sensitivity",
+    levels: ["Never", "Minimal", "Moderate", "Most", "All"],
     flagged: "Alert sent",
-    quiet: "No alert",
-    messages: alertMessages([
-      { name: "Omar Haddad", text: "Can we confirm Thursday? I need to lock the term sheet.", level: 1, icon: "calendar" },
-      { name: "Legal team", text: "The NDA is ready and needs your signature today.", level: 2, icon: "sign" },
-      { name: "Sarah Chen", text: "Sent the board deck. Feedback when you can.", level: 3, icon: "doc" },
-      { name: "Karim", text: "Lunch sometime next week?", level: 0, icon: "coffee" },
-      { name: "Office supplies", text: "Your monthly invoice is attached.", level: 0, icon: "bill" },
-    ]),
+    messages: [
+      {
+        name: "Omar Haddad",
+        text: ["Can we ", "confirm Thursday’s call", "? I need to finalize the term sheet."],
+      },
+      { name: "Legal team", text: ["The NDA is ready. Can you ", "sign it today", "?"] },
+      { name: "Sarah Chen", text: ["Just sent the board deck. ", "Let me know what you think", "."] },
+      { name: "Karim", text: ["", "Free for coffee next week", "?"] },
+      { name: "Office supplies", text: ["Your ", "monthly invoice", " is attached."] },
+    ],
   },
   showcase: {
     title: "Your day on one screen.",
     subtitle: "Shared with your assistant.",
-    app: {
-      initials: "KA",
-      greeting: "Good morning, Khalid",
-      date: "Thursday 12 November",
-      chats: waChats([
-        { name: "Family", text: "0:42", time: "9:10", unread: 24, group: true, pinned: true, sender: "Mum", media: "voice", avatar: "family" },
-        { name: "Omar Haddad", text: "Can we confirm Thursday's call? I need to lock the term sheet.", time: "9:12", unread: 3, avatar: "omar" },
-        { name: "Marina Heights Residents", text: "Water will be off from 10 to 2 tomorrow.", time: "9:11", unread: 87, group: true, muted: true, sender: "~ Yousef", avatar: "tower" },
-        { name: "Board members", text: "@Khalid cap table before Friday, please.", time: "9:08", unread: 12, group: true, mention: true, sender: "Jane", avatar: "board" },
-        { name: "Thursday Football", text: "Ali is typing…", time: "9:07", unread: 31, group: true, typing: true, avatar: "football" },
-        { name: "Legal team", text: "The NDA is ready and needs your signature.", time: "8:47", unread: 2, group: true, sender: "Hana", avatar: "legal" },
-        { name: "Ahmed Driver", text: "Missed voice call", time: "8:40", unread: 1, missed: true, avatar: "keys" },
-        { name: "School parents", text: "Sports day snacks", time: "8:31", unread: 58, group: true, muted: true, sender: "~ Aisha", media: "poll", avatar: "school" },
-        { name: "Karim", text: "Lunch sometime next week?", time: "8:30", unread: 1, avatar: "karim" },
-        { name: "Sadaf Holdings", text: "Photo", time: "8:12", unread: 4, media: "photo", avatar: "sadaf" },
-        { name: "Mum", text: "Did you eat breakfast?", time: "8:09", unread: 2, avatar: "mum" },
-        { name: "Abu Faisal", text: "1:15", time: "8:02", unread: 1, media: "voice", avatar: "falcon" },
-        { name: "Office supplies", text: "Invoice-November.pdf", time: "7:58", unread: 1, media: "doc", avatar: "office" },
-        { name: "Marina Gym", text: "Your membership renews on Monday.", time: "7:30", unread: 1, avatar: "gym" },
-        { name: "Mark Reyes", text: "Sure, let me check my calendar.", time: "Yesterday", unread: 0, mine: true, avatar: "mark" },
-      ]),
-      wa: {
-        title: "Chats",
-        search: "Ask Meta AI or Search",
-        filters: ["All", "Unread 14", "Favorites", "Groups"],
-        tabs: ["Updates", "Calls", "Communities", "Chats", "Settings"],
-        sidebar: ["Chats", "Updates", "Calls", "Media"],
-        more: ["Archived", "Starred"],
-        you: "You",
-        today: "Today",
-        group: {
-          name: "Family",
-          members: "Mum, Dad, Sara, Yousef, You",
-          messages: groupMessages([
-            { from: "Mum", text: "Who's picking up Sara today?", time: "8:52" },
-            { from: "Yousef", text: "Not me, practice until 5", time: "8:53" },
-            { from: "Dad", text: "", time: "8:58", kind: "photo" },
-            { from: "Sara", text: "Can someone bring my sports kit?? 🙏🙏", time: "9:02" },
-            { from: "Yousef", text: "😂😂😂", time: "9:04" },
-            { from: "Mum", text: "0:42", time: "9:10", kind: "voice" },
-          ]),
-        },
-        compare: "Compare",
-        before: "Without Ecqqo",
-        after: "With Ecqqo",
-      },
-      today: {
-        nav: ["Today", "Activity", "Routines", "Alerts", "Reminders", "Tasks", "Settings"],
-        tabs: ["Today", "Activity", "Tasks", "Alerts", "More"],
-        brief: {
-          title: "Latest from your routines",
-          time: "Today · 07:30",
-          intro: "Good morning. Two things need you today:",
-          points: ["Confirm Thursday's call with Omar.", "Sign the NDA from Legal."],
-          outro: "Everything else is handled.",
-          link: "All routine updates",
-        },
-        tasks: {
-          title: "Tasks",
-          all: "All tasks",
-          group: "Due today",
-          items: [
-            { title: "Sign the NDA", meta: "Due today · Not started" },
-            { title: "Book Thursday's call with Omar", meta: "Due today · Lina is on it" },
-          ],
-        },
-        alerts: {
-          title: "Alerts",
-          meta: "Flagged by Ecqqo",
-          items: [
-            { initials: "OH", text: "Omar Haddad wants to confirm Thursday's call.", from: "Omar Haddad · 09:12" },
-            { initials: "JC", text: "Jane Chen needs the cap table before Friday.", from: "Jane Chen · 09:08" },
-          ],
-        },
-        saved: { title: "Time saved", meta: "Last 14 days", hours: "6", minutes: "12" },
-        reminders: {
-          title: "Reminders",
-          all: "All",
-          items: [
-            { text: "Call Omar back.", time: "Today · 16:00" },
-            { text: "Review the Q3 hiring plan.", time: "Mon 16 Nov · 09:00" },
-          ],
-        },
-      },
+    compare: "Drag to compare WhatsApp and Ecqqo",
+    before: "Without Ecqqo",
+    after: "With Ecqqo",
+    wa: {
+      description:
+        "47 unread WhatsApp chats. Omar’s request and the NDA are buried among group messages, voice notes and missed calls.",
+      search: "Search or start a new chat",
+      filters: ["All", "Unread 47", "Favorites", "Groups"],
+      launch: "Launch team",
+      members: "Maya, Ali, Nora, Karim, You",
+      family: "Family",
+      gym: "Morning runners",
+      gymNote: "Ben: Same route tomorrow?",
+      driver: "Car service",
+      driverNote: "Your car is ready for collection.",
+      residents: "Marina Heights Residents",
+      photos: "Sam: 8 photos",
+      school: "Grade 4 parents",
+      voice: "Nora:",
+      football: "Thursday Football",
+      voting: "Adam: Who’s in tonight?",
+      typing: "Ali is typing",
+      missed: "Missed voice call",
+      unread: "86 unread messages",
+      maya: "Maya",
+      ali: "Ali",
+      nora: "Nora",
+      file: "Launch plan v6.pdf",
+      pages: "12 pages · 3.4 MB",
+      question: "Which version did we send the team?",
+      reply: "There’s a newer one in the drive",
+      mention: "@Khalid",
+      followUp: "do you have the link?",
+      preview: "Maya: @Khalid do you have the link?",
+      compose: "Type a message",
+    },
+    today: {
+      description: "Ecqqo flags both requests and shows who’s working on today’s tasks.",
+      greeting: "Good morning, Khalid.",
+      date: "Thursday, November 12",
+      name: "Khalid Ali",
+      assistant: "Lina",
+      you: "You",
+      nav: ["Today", "Activity", "Routines", "Alerts", "Reminders", "Tasks"],
+      settings: "Settings",
+      latest: "Latest from your routines",
+      briefing: "Morning briefing",
+      delivered: "Today · 8:00 AM",
+      summary: "Sarah needs your signature by 11 AM. The team is waiting for your decision on two hires.",
+      allRoutines: "All routine updates",
+      reminders: "Reminders",
+      upcoming: [
+        { text: "Sign the revised proposal", time: "Today · 10:30 AM" },
+        { text: "Review the board deck", time: "Today · 1:30 PM" },
+        { text: "Send Mark your feedback", time: "Tomorrow · 9:00 AM" },
+      ],
+      timeSaved: "Time saved",
+      saved: "6h 12m",
+      period: "Last 14 days",
+      pinned: "Needs your attention",
+      requests: ["Confirm Thursday’s call to finalize the term sheet.", "Sign the NDA before the end of the day."],
+      tasks: "Today’s tasks",
+      items: [
+        "Send Sarah feedback on the board deck",
+        "Prepare the cap table for Jane",
+        "Share the revised sales figures",
+      ],
+      done: "Complete",
+      progress: "In progress",
+      due: "Due today",
     },
   },
   privacy: {
     title: "Your messages stay yours.",
     subtitle: "You choose what Ecqqo sees.",
     promises: [
-      "Never sold or used for ads",
+      "Never sold or used for advertising",
       "Never used to train AI",
       "Encrypted in transit and at rest",
       "Passwords and card numbers removed automatically",
-      "Disconnect or delete anytime",
+      "Disconnect an account or delete your data anytime",
     ],
     gdpr: "GDPR compliant",
   },
   calculator: {
-    title: "What is your time worth?",
-    rate: "Your time is worth",
-    hoursBack: "Time back",
-    value: "Worth",
+    title: "What’s your time worth?",
+    rate: "Your hourly rate",
+    hour: "h",
+    hours: "h",
+    hoursBack: "Time saved",
+    value: "Estimated value",
     roi: "Return",
     perMonth: "per month",
-    roiNote: "the Solo plan",
-    note: "Assumes about 10 hours a week on messages, email and scheduling, with Ecqqo handling about a quarter of it.",
+    roiNote: "the Solo price",
+    note: "This estimate assumes you spend 10 hours a week on messages, email and scheduling, and Ecqqo handles a quarter of that work.",
   },
   pricing: {
-    title: "Choose a plan that works for you.",
+    title: "Choose a plan that fits your day.",
     month: "/month",
     cta: "Start on WhatsApp",
     recommended: "Recommended",
@@ -298,43 +270,53 @@ const en = {
       {
         name: "Solo",
         price: "$20",
-        audience: "Ecqqo is your assistant.",
+        audience: "Your own AI executive assistant.",
         features: [
           "Urgent alerts and PDF briefings",
-          "Meetings, email and reminders from chat",
+          "Meetings, email and reminders from WhatsApp",
           "Voice notes and photos",
-          "1 connected email & calendar account",
-          "$4 of assistant usage included monthly",
+          "One connected email and calendar account",
+          "$4 in assistant usage each month",
         ],
       },
       {
         name: "Delegate",
         price: "$100",
-        audience: "Ecqqo plus your human assistant.",
+        audience: "Ecqqo for you and your human assistant.",
         features: [
           "Everything in Solo",
-          "Hand tasks to your assistant from the same chat",
-          "Web command center with tasks, alerts and activity",
-          "Standing instructions for briefings, alerts and chat style",
-          "10 connected email & calendar accounts",
-          "$20 of assistant usage included monthly",
+          "Assign tasks to your assistant from the same chat",
+          "A shared dashboard for tasks, alerts and activity",
+          "Custom instructions for briefings, alerts and replies",
+          "Up to 10 email and calendar accounts",
+          "$20 in assistant usage each month",
         ],
       },
     ],
-    note: "Usage beyond your included credit is billed at cost on your next invoice. Turn on a usage limit anytime in settings, and cancel anytime from the billing portal.",
+    note: "We bill any usage beyond your monthly credit at cost on your next invoice. Set a limit in settings or cancel anytime in the billing portal.",
   },
   faq: {
-    title: "Questions",
+    title: "Frequently asked questions",
     items: [
-      { q: "How do I get started?", a: "Message Ecqqo on WhatsApp at +1 281-944-5450. You'll receive a reply with a secure link where you pick a plan and connect your WhatsApp, email and calendar. It takes a few minutes." },
-      { q: "What's the difference between Solo and Delegate?", a: "On Solo, Ecqqo is your assistant: it keeps watch and does what you ask. On Delegate, you additionally invite your human assistant. You hand them tasks from the same WhatsApp chat, they work from their own Ecqqo workspace, and you follow everything in the web command center." },
-      { q: "Will Ecqqo message people on my behalf?", a: "No. Ecqqo doesn't auto-reply to your contacts. It alerts you when something important comes in, and it sends emails or invites only when you ask." },
-      { q: "How is my data handled?", a: "Ecqqo is GDPR compliant. It connects through Meta's official WhatsApp platform and secure sign-in for Google and Microsoft accounts, never sells your data or uses it to train AI, and deletes it whenever you ask. You can disconnect any account at any time." },
+      {
+        q: "How do I get started?",
+        a: "Message Ecqqo on WhatsApp at +1 281-944-5450. You’ll get a secure link to choose a plan and connect WhatsApp, your email and your calendar. Setup takes a few minutes.",
+      },
+      {
+        q: "What’s the difference between Solo and Delegate?",
+        a: "With Solo, Ecqqo keeps an eye on your messages and handles your requests. Delegate lets you invite your assistant, too. Assign tasks in WhatsApp, give your assistant a separate workspace and follow their progress on the shared dashboard.",
+      },
+      {
+        q: "Will Ecqqo message people for me?",
+        a: "Ecqqo never replies to your WhatsApp contacts automatically. It alerts you privately and sends emails or calendar invites only when you ask.",
+      },
+      {
+        q: "How does Ecqqo protect my data?",
+        a: "Ecqqo uses Meta’s official WhatsApp platform and secure sign-in for Google and Microsoft accounts. We comply with the GDPR, never sell your data or use it to train AI, and delete it on request. You can disconnect any account at any time.",
+      },
     ],
   },
-  final: {
-    title: "Stop keeping people waiting.",
-  },
+  final: { title: "Stop keeping people waiting." },
   contact: {
     title: "Contact us",
     name: "Name",
@@ -357,9 +339,10 @@ const en = {
     failed: "Something went wrong. Please try again in a minute.",
   },
   footer: {
-    tagline: "Your AI executive assistant in WhatsApp.",
+    tagline: "Your AI executive assistant on WhatsApp.",
     product: "Product",
     company: "Company",
+    contact: "Contact Us",
     legal: "Legal",
     privacy: "Privacy Policy",
     terms: "Terms of Service",
@@ -367,302 +350,305 @@ const en = {
   },
 };
 
-const phone = "⁦+1 281-944-5450⁩";
-
 const ar: typeof en = {
-  pageTitle: "ايكو | مساعدك التنفيذي في واتساب",
-  brandName: "ايكو",
+  pageTitle: "إيكو | مساعدك التنفيذي بالذكاء الاصطناعي على واتساب",
+  brandName: "إيكو",
   nav: {
-    what: "ماذا يفعل",
+    what: "كيف يساعدك إيكو؟",
     pricing: "الأسعار",
     faq: "الأسئلة الشائعة",
     contact: "تواصل معنا",
-    cta: "راسل ايكو",
+    cta: "راسل إيكو",
     language: "اللغة",
     menu: "القائمة",
   },
   hero: {
-    title: { before: "لا تترك رسالة واتساب مهمة ", highlight: "دون رد", after: "." },
+    title: { before: "لا تترك رسائل واتساب المهمة ", highlight: "بلا ردّ", after: "." },
     seen: "تمت القراءة",
-    sub: "يساعد ايكو التنفيذيين والمؤسسين على تفويت رسائل مهمة أقل بنسبة 90%، إذ ينبّههم إليها فوراً، ثم يحجز الاجتماع ويرسل البريد ويضبط التذكير برد واحد. الإعداد خلال 5 دقائق.",
-    cta: "راسل ايكو على واتساب",
+    sub: {
+      before: "بفضل تنبيهات إيكو الفورية، ينخفض عدد الرسائل المهمة التي تفوت المؤسسين والمديرين التنفيذيين ",
+      highlight: "بنسبة 90٪",
+      after: ". وبردّ واحد تحجز اجتماعًا أو ترسل بريدًا إلكترونيًا أو تضبط تذكيرًا. ابدأ خلال 5 دقائق.",
+    },
+    cta: "راسل إيكو على واتساب",
     worksWith: "يعمل مع",
   },
   chat: {
-    name: "ايكو",
+    name: "إيكو",
     status: "حساب تجاري",
-    typing: "يكتب…",
+    typing: "يكتب الآن…",
     today: "اليوم",
-    from: "From",
-    note: "العرض مُسرَّع للتوضيح.",
-    messages: heroMessages([
+    preview: "مثال على محادثة مع إيكو",
+    pause: "إيقاف مؤقت",
+    play: "تشغيل",
+    replay: "إعادة العرض",
+    read: "عرض النص",
+    transcript: "أجّل مكالمة المستثمرين اليوم من الساعة أربع لأربع ونص.",
+    messages: [
       {
         from: "ecqqo",
-        lines: ["I flagged an urgent WhatsApp message."],
-        quote: { name: "عمر حداد", text: "هل نؤكد مكالمة الخميس؟ أحتاج إلى إنهاء ورقة الشروط." },
+        lines: ["رسالة عاجلة"],
+        quote: { name: "عمر حداد", text: "نؤكّد مكالمة الخميس؟ أحتاج أنهي مذكرة الشروط." },
         time: "9:12 ص",
       },
-      { from: "me", lines: ["اعثر على نصف ساعة معه الخميس بعد الظهر وأرسل الدعوة"], time: "9:13 ص" },
+      { from: "me", lines: ["شوف لنا نصف ساعة الخميس بعد الظهر وأرسل له دعوة."], time: "9:13 ص" },
       {
         from: "ecqqo",
-        lines: ["وجدت عمر في بريدك. حجزت الخميس 2:00–2:30 م وأرسلت الدعوة إلى omar@gulfcapital.com."],
-        footer: "Event scheduled",
+        lines: ["أرسلت لعمر دعوة ليوم الخميس من 2 إلى 2:30 ظهرًا."],
+        footer: "تم حجز الموعد",
         time: "9:13 ص",
       },
-      { from: "me", lines: ["ما الذي ينتظرني اليوم؟"], time: "9:31 ص" },
+      { from: "me", lines: ["وش باقي عندي اليوم؟"], time: "9:31 ص" },
       {
         from: "ecqqo",
-        lines: ["3 أمور:", "• الرد على سارة بشأن عرض مجلس الإدارة", "• توقيع اتفاقية السرية من القسم القانوني", "• مكالمة المستثمر 4:00 م"],
+        lines: [
+          "بقيت لك 3 أمور",
+          "• أرسل لسارة ملاحظاتك على عرض مجلس الإدارة",
+          "• وقّع اتفاقية السرية",
+          "• انضمّ لمكالمة المستثمرين الساعة 4 عصرًا",
+        ],
         time: "9:31 ص",
       },
-    ]),
+    ],
   },
   modes: {
-    title: "مساعد واحد بمهمتين.",
+    title: "مساعد واحد يتابع وينجز.",
     watch: {
-      tab: "يراقب لأجلك",
-      features: features([
-        { name: "تنبيهات عاجلة", text: "يقرأ ايكو محادثاتك على واتساب ولا يقاطعك إلا عندما يهم الأمر.", chat: [] },
+      tab: "يبقيك على اطّلاع",
+      features: [
         {
-          name: "التقارير",
-          text: "تقرير PDF يومي أو أسبوعي بملخص وأبرز النقاط وبنود العمل، في الوقت الذي تختاره.",
-          chat: [
-            { kind: "ecqqo", text: "صباح الخير. تقريرك الأسبوعي جاهز.", time: "7:30 ص" },
-            { kind: "doc", text: "التقرير الأسبوعي", detail: "PDF · صفحتان", time: "7:30 ص" },
-          ],
+          name: "تنبيهات عاجلة",
+          text: "ينبّهك إيكو إلى الرسائل المهمة على واتساب للأعمال. وأنت تحدّد مستوى التنبيه.",
         },
         {
-          name: "يومك",
-          text: "اسأل عمّا يحتاج إليك واحصل على إجابة واحدة مباشرة من بريدك وتقويمك ومحادثاتك.",
-          chat: [
-            { kind: "me", text: "ما الذي ينتظرني اليوم؟", time: "1:05 م" },
-            {
-              kind: "ecqqo",
-              text: "ثلاثة أمور:\n• تحضير المجلس الساعة 2 م، والعرض ما زال مسودة\n• جين تحتاج جدول الملكية قبل الجمعة\n• تجديد Acme بانتظار تعديلات القسم القانوني",
-              time: "1:05 م",
-            },
-          ],
+          name: "الموجزات",
+          text: "موجز صباحي أو مراجعة أسبوعية على واتساب، والتفاصيل في ملف PDF.",
         },
-      ]),
+        { name: "يومك", text: "اسأل إيكو عمّا يستدعي انتباهك اليوم في بريدك ومواعيدك ومحادثاتك على واتساب." },
+      ],
     },
     work: {
-      tab: "يعمل لأجلك",
-      features: features([
+      tab: "ينجز عنك",
+      features: [
+        { name: "المواعيد", text: "اطلب من إيكو أن يجد وقتًا شاغرًا في تقويمك ويرسل دعوة الاجتماع." },
         {
-          name: "التقويم",
-          text: "أخبر ايكو بمن ومتى.",
-          chat: [
-            { kind: "me", text: "انقل اجتماع 4:30 مع سارة إلى صباح الغد", time: "3:12 م" },
-            { kind: "ecqqo", text: "نقلته إلى الجمعة 10:00–10:30 ص، ووصلت سارة الدعوة الجديدة.", footer: "Event updated", time: "3:12 م" },
-          ],
+          name: "البريد الإلكتروني",
+          text: "من واتساب مباشرة، ابحث في بريدك الإلكتروني أو أرسل رسالة من حسابك المرتبط بإيكو.",
         },
-        {
-          name: "البريد",
-          text: "ابحث في بريدك أو ردّ بكلماتك.",
-          chat: [
-            { kind: "me", text: "ردّ على بريا بأننا جاهزون للتوقيع يوم الجمعة", time: "11:40 ص" },
-            {
-              kind: "ecqqo",
-              text: "وجدت بريا شاه في بريدك. رددت على «رد: نموذج الطلب» إلى priya@northwind.com: جاهزون للتوقيع يوم الجمعة.",
-              footer: "Email sent",
-              time: "11:40 ص",
-            },
-          ],
-        },
-        {
-          name: "التذكيرات",
-          text: "اطلب التذكير بكلماتك.",
-          chat: [
-            { kind: "me", text: "ذكّرني الساعة 5 بالاتصال بعمر", time: "2:20 م" },
-            { kind: "ecqqo", text: "تم. سأذكّرك الساعة 5:00 م.", footer: "Reminder set", time: "2:20 م" },
-          ],
-        },
+        { name: "التذكيرات", text: "قل لإيكو بماذا يذكّرك ومتى، وستصلك رسالة على واتساب في الموعد الذي حدّدته." },
         {
           name: "الصوت والصور",
-          text: "أرسل رسالة صوتية أو صورة أو لقطة شاشة بدل الكتابة.",
-          chat: [
-            { kind: "voice", text: "0:07", time: "9:02 ص" },
-            {
-              kind: "ecqqo",
-              text: "نقلت اجتماع المستثمرين إلى الخميس 10 ص وراسلت مارك بالبريد.",
-              footer: "Event updated · Email sent",
-              time: "9:02 ص",
-            },
-          ],
+          text: "أرسل طلبك في رسالة صوتية، أو شارك صورة أو لقطة شاشة واسأل إيكو عن تفاصيلها.",
         },
-      ]),
+      ],
     },
+    report: [
+      {
+        label: "قرار مطلوب",
+        text: "هل توافق على توظيف شخصين الآن أم تؤجّل التوظيف إلى يناير؟ ينتظر الفريق قرارك في اجتماع الساعة 11 صباحًا.",
+      },
+      { label: "آخر موعد", text: "وقّع العرض المعدّل قبل الساعة 11 صباحًا لتتمكّن سارة من إرساله إلى العميل." },
+      {
+        label: "من تقويمك",
+        text: "التحضير لاجتماع المجلس الساعة 2:30 ظهرًا، ثم مكالمة المستثمرين الساعة 4 عصرًا.",
+      },
+    ],
+    day: "وش استجدّ بعد موجز الصباح؟",
+    list: [
+      "ينتظر عمر تأكيد موعد مكالمة اليوم ليُنهي مذكرة الشروط.",
+      "أرسل الفريق القانوني اتفاقية السرية لتوقّعها اليوم.",
+      "أرسلت سارة بالبريد عرض الاجتماع المقرّر الساعة 2:30 ظهرًا.",
+    ],
+    calendar: {
+      request: "شوف لي نصف ساعة فاضية بكرة الصباح لاجتماع مع سارة تشين وأرسل لها دعوة.",
+      answer: "حجزت الاجتماع الساعة 10 صباحًا وأرسلت الدعوة إلى ⁦sarah@example.com⁩.",
+      subject: "اجتماع مع سارة تشين",
+      detail: "الجمعة 13 نوفمبر · ⁦10:00–10:30⁩ صباحًا",
+    },
+    email: {
+      request: "أرسل إيميل لبريا شاه وأكّد لها إننا جاهزين للتوقيع يوم الجمعة.",
+      answer: "أرسلت الرسالة إلى ⁦priya@example.com⁩.",
+      subject: "التوقيع يوم الجمعة",
+      detail: "مرحبًا بريا، نحن جاهزون للتوقيع يوم الجمعة.",
+    },
+    reminder: {
+      request: "ذكّرني اليوم الساعة 5 مساءً أتصل بعمر.",
+      answer: "سأذكّرك هنا الساعة 5 مساءً.",
+      subject: "الاتصال بعمر",
+      detail: "اليوم · 5:00 مساءً",
+    },
+    voice: {
+      answer: "أجّلت مكالمة المستثمرين إلى الساعة 4:30 عصر اليوم.",
+      subject: "مكالمة المستثمرين",
+      detail: "الخميس 12 نوفمبر · 4:30 عصرًا",
+    },
+    sent: "تم الإرسال",
+    updated: "تم تحديث التقويم",
+    scheduled: "تم ضبط التذكير",
   },
   alerts: {
-    sensitivity: "الحساسية",
-    levels: ["الحد الأدنى", "متوسط", "معظمها"],
-    flagged: "أُرسل تنبيه",
-    quiet: "بلا تنبيه",
-    messages: alertMessages([
-      { name: "عمر حداد", text: "هل نؤكد موعد الخميس؟ أحتاج إلى إنهاء ورقة الشروط.", level: 1, icon: "calendar" },
-      { name: "الفريق القانوني", text: "اتفاقية السرية جاهزة وتحتاج إلى توقيعك اليوم.", level: 2, icon: "sign" },
-      { name: "سارة", text: "أرسلت عرض مجلس الإدارة، بانتظار ملاحظاتك.", level: 3, icon: "doc" },
-      { name: "كريم", text: "غداء الأسبوع المقبل؟", level: 0, icon: "coffee" },
-      { name: "مستلزمات المكتب", text: "مرفق فاتورتك الشهرية.", level: 0, icon: "bill" },
-    ]),
+    sensitivity: "مستوى التنبيه",
+    levels: ["إيقاف", "الأهم", "متوسط", "معظمها", "الكل"],
+    flagged: "تم التنبيه",
+    messages: [
+      { name: "عمر حداد", text: ["", "نؤكّد مكالمة الخميس", "؟ أحتاج أنهي مذكرة الشروط."] },
+      { name: "الفريق القانوني", text: ["اتفاقية السرية جاهزة. تقدر ", "توقّعها اليوم", "؟"] },
+      { name: "سارة تشين", text: ["أرسلت لك عرض مجلس الإدارة. ", "يهمني رأيك", "."] },
+      { name: "كريم", text: ["", "نشرب قهوة الأسبوع الجاي", "؟"] },
+      { name: "مستلزمات المكتب", text: ["أرفقنا لك ", "فاتورة هذا الشهر", "."] },
+    ],
   },
   showcase: {
     title: "يومك في شاشة واحدة.",
-    subtitle: "تتشاركه مع مساعدك.",
-    app: {
-      initials: "خ",
-      greeting: "صباح الخير يا خالد",
-      date: "الخميس 12 نوفمبر",
-      chats: waChats([
-        { name: "العائلة", text: "0:42", time: "9:10", unread: 24, group: true, pinned: true, sender: "أمي", media: "voice", avatar: "family" },
-        { name: "عمر حداد", text: "هل نؤكد مكالمة الخميس؟ أحتاج إلى إنهاء ورقة الشروط.", time: "9:12", unread: 3, avatar: "omar" },
-        { name: "سكان مارينا هايتس", text: "ستنقطع المياه غداً من 10 إلى 2.", time: "9:11", unread: 87, group: true, muted: true, sender: "~ يوسف", avatar: "tower" },
-        { name: "أعضاء مجلس الإدارة", text: "@خالد جدول الملكية قبل الجمعة من فضلك.", time: "9:08", unread: 12, group: true, mention: true, sender: "جين", avatar: "board" },
-        { name: "كرة الخميس", text: "علي يكتب…", time: "9:07", unread: 31, group: true, typing: true, avatar: "football" },
-        { name: "الفريق القانوني", text: "اتفاقية السرية جاهزة وتحتاج إلى توقيعك.", time: "8:47", unread: 2, group: true, sender: "هناء", avatar: "legal" },
-        { name: "أحمد السائق", text: "مكالمة صوتية فائتة", time: "8:40", unread: 1, missed: true, avatar: "keys" },
-        { name: "أولياء أمور المدرسة", text: "وجبات اليوم الرياضي", time: "8:31", unread: 58, group: true, muted: true, sender: "~ عائشة", media: "poll", avatar: "school" },
-        { name: "كريم", text: "غداء الأسبوع المقبل؟", time: "8:30", unread: 1, avatar: "karim" },
-        { name: "صدف القابضة", text: "صورة", time: "8:12", unread: 4, media: "photo", avatar: "sadaf" },
-        { name: "أمي", text: "هل تناولت الفطور؟", time: "8:09", unread: 2, avatar: "mum" },
-        { name: "أبو فيصل", text: "1:15", time: "8:02", unread: 1, media: "voice", avatar: "falcon" },
-        { name: "مستلزمات المكتب", text: "Invoice-November.pdf", time: "7:58", unread: 1, media: "doc", avatar: "office" },
-        { name: "نادي المارينا", text: "يتجدد اشتراكك يوم الإثنين.", time: "7:30", unread: 1, avatar: "gym" },
-        { name: "مارك رييس", text: "أكيد، سأراجع تقويمي.", time: "أمس", unread: 0, mine: true, avatar: "mark" },
-      ]),
-      wa: {
-        title: "الدردشات",
-        search: "اسأل Meta AI أو ابحث",
-        filters: ["الكل", "غير المقروءة 14", "المفضلة", "المجموعات"],
-        tabs: ["المستجدات", "المكالمات", "المجتمعات", "الدردشات", "الإعدادات"],
-        sidebar: ["الدردشات", "المستجدات", "المكالمات", "الوسائط"],
-        more: ["المؤرشفة", "المميزة بنجمة"],
-        you: "أنت",
-        today: "اليوم",
-        group: {
-          name: "العائلة",
-          members: "أمي، أبي، سارة، يوسف، أنت",
-          messages: groupMessages([
-            { from: "أمي", text: "من سيأخذ سارة اليوم؟", time: "8:52" },
-            { from: "يوسف", text: "ليس أنا، عندي تمرين حتى 5", time: "8:53" },
-            { from: "أبي", text: "", time: "8:58", kind: "photo" },
-            { from: "سارة", text: "ممكن أحد يجيب ملابس الرياضة؟؟ 🙏🙏", time: "9:02" },
-            { from: "يوسف", text: "😂😂😂", time: "9:04" },
-            { from: "أمي", text: "0:42", time: "9:10", kind: "voice" },
-          ]),
-        },
-        compare: "قارن",
-        before: "بدون ايكو",
-        after: "مع ايكو",
-      },
-      today: {
-        nav: ["اليوم", "النشاط", "الروتين", "التنبيهات", "التذكيرات", "المهام", "الإعدادات"],
-        tabs: ["اليوم", "النشاط", "المهام", "التنبيهات", "المزيد"],
-        brief: {
-          title: "آخر تقارير الروتين",
-          time: "اليوم · 07:30",
-          intro: "صباح الخير. أمران يحتاجانك اليوم:",
-          points: ["تأكيد مكالمة الخميس مع عمر.", "توقيع اتفاقية السرية من الفريق القانوني."],
-          outro: "كل ما عدا ذلك تمت معالجته.",
-          link: "كل تقارير الروتين",
-        },
-        tasks: {
-          title: "المهام",
-          all: "كل المهام",
-          group: "مستحقة اليوم",
-          items: [
-            { title: "توقيع اتفاقية السرية", meta: "مستحقة اليوم · لم تبدأ" },
-            { title: "حجز مكالمة الخميس مع عمر", meta: "مستحقة اليوم · لينا تتابعها" },
-          ],
-        },
-        alerts: {
-          title: "التنبيهات",
-          meta: "رصدها ايكو",
-          items: [
-            { initials: "ع", text: "عمر حداد يريد تأكيد مكالمة الخميس.", from: "عمر حداد · 09:12" },
-            { initials: "ج", text: "جين تشين تحتاج جدول الملكية قبل الجمعة.", from: "جين تشين · 09:08" },
-          ],
-        },
-        saved: { title: "الوقت الموفَّر", meta: "آخر 14 يوماً", hours: "6", minutes: "12" },
-        reminders: {
-          title: "التذكيرات",
-          all: "الكل",
-          items: [
-            { text: "معاودة الاتصال بعمر.", time: "اليوم · 16:00" },
-            { text: "مراجعة خطة التوظيف للربع الثالث.", time: "الإثنين 16 نوفمبر · 09:00" },
-          ],
-        },
-      },
+    subtitle: "تشاركها مع مساعدك.",
+    compare: "اسحب للمقارنة بين واتساب وإيكو",
+    before: "من دون إيكو",
+    after: "مع إيكو",
+    wa: {
+      description:
+        "47 محادثة غير مقروءة. يصعب العثور على طلب عمر واتفاقية السرية بين رسائل المجموعات والتسجيلات الصوتية والمكالمات الفائتة.",
+      search: "ابحث أو ابدأ محادثة جديدة",
+      filters: ["الكل", "غير مقروءة 47", "المفضلة", "المجموعات"],
+      launch: "فريق الإطلاق",
+      members: "مايا، علي، نورة، كريم، أنت",
+      family: "العائلة",
+      gym: "مجموعة الجري",
+      gymNote: "بدر: بكرة نفس المسار؟",
+      driver: "مركز الصيانة",
+      driverNote: "سيارتك جاهزة للاستلام.",
+      residents: "سكّان مارينا هايتس",
+      photos: "سامي: 8 صور",
+      school: "أهالي الصف الرابع",
+      voice: "نورة:",
+      football: "كرة الخميس",
+      voting: "آدم: مين يلعب الليلة؟",
+      typing: "علي يكتب الآن",
+      missed: "مكالمة صوتية فائتة",
+      unread: "86 رسالة غير مقروءة",
+      maya: "مايا",
+      ali: "علي",
+      nora: "نورة",
+      file: "خطة الإطلاق ⁦6.pdf⁩",
+      pages: "12 صفحة · 3.4 م.ب.",
+      question: "أي نسخة أرسلنا للفريق؟",
+      reply: "فيه نسخة أحدث على درايف",
+      mention: "‎@خالد",
+      followUp: "عندك الرابط؟",
+      preview: "مايا: ‎@خالد عندك الرابط؟",
+      compose: "اكتب رسالة",
+    },
+    today: {
+      description: "ينبّهك إيكو إلى الطلبين ويبيّن من يتولّى كل مهمة اليوم.",
+      greeting: "صباح الخير يا خالد.",
+      date: "الخميس، 12 نوفمبر",
+      name: "خالد علي",
+      assistant: "لينا",
+      you: "أنت",
+      nav: ["اليوم", "النشاط", "المهام المتكررة", "التنبيهات", "التذكيرات", "المهام"],
+      settings: "الإعدادات",
+      latest: "آخر المستجدات",
+      briefing: "موجز الصباح",
+      delivered: "اليوم · 8:00 صباحًا",
+      summary: "تحتاج سارة إلى توقيعك قبل الساعة 11 صباحًا، وينتظر الفريق قرارك بشأن توظيف شخصين.",
+      allRoutines: "كل مستجدات المهام المتكررة",
+      reminders: "التذكيرات",
+      upcoming: [
+        { text: "وقّع العرض المحدّث", time: "اليوم · 10:30 صباحًا" },
+        { text: "راجع عرض مجلس الإدارة", time: "اليوم · 1:30 ظهرًا" },
+        { text: "أرسل ملاحظاتك إلى مارك", time: "غدًا · 9:00 صباحًا" },
+      ],
+      timeSaved: "الوقت الذي وفّرته",
+      saved: "6 س و12 د",
+      period: "آخر 14 يومًا",
+      pinned: "يستحق انتباهك",
+      requests: ["أكّد مكالمة الخميس لإنهاء مذكرة الشروط.", "وقّع اتفاقية السرية قبل نهاية اليوم."],
+      tasks: "مهام اليوم",
+      items: ["أرسل لسارة ملاحظاتك على عرض المجلس", "جهّز جدول الملكية لجين", "أرسل أرقام المبيعات المحدّثة"],
+      done: "مكتملة",
+      progress: "قيد التنفيذ",
+      due: "اليوم",
     },
   },
   privacy: {
-    title: "رسائلك تبقى لك.",
-    subtitle: "أنت تختار ما يراه ايكو.",
+    title: "رسائلك ملك لك.",
+    subtitle: "وأنت تحدّد ما يطّلع عليه إيكو.",
     promises: [
-      "لا تُباع ولا تُستخدم للإعلانات",
-      "لا تُستخدم لتدريب الذكاء الاصطناعي",
-      "مشفّرة أثناء النقل والتخزين",
-      "حذف كلمات المرور وأرقام البطاقات تلقائياً",
-      "افصل حسابك أو احذف بياناتك في أي وقت",
+      "لا نبيع بياناتك ولا نستخدمها في الإعلانات",
+      "لا نستخدم بياناتك لتدريب نماذج الذكاء الاصطناعي",
+      "نشفّر بياناتك أثناء نقلها وتخزينها",
+      "نزيل كلمات المرور وأرقام البطاقات تلقائيًا",
+      "يمكنك فصل أي حساب أو حذف بياناتك في أي وقت",
     ],
-    gdpr: "متوافق مع GDPR",
+    gdpr: "نلتزم باللائحة العامة لحماية البيانات",
   },
   calculator: {
-    title: "كم يساوي وقتك؟",
-    rate: "قيمة ساعتك",
-    hoursBack: "وقت تستعيده",
-    value: "قيمته",
+    title: "كم تساوي ساعة من وقتك؟",
+    rate: "قيمة ساعة من وقتك",
+    hour: "ساعة",
+    hours: " س",
+    hoursBack: "وقت توفّره",
+    value: "قيمة الوقت",
     roi: "العائد",
-    perMonth: "شهرياً",
-    roiNote: "مقارنة بخطة Solo",
-    note: "نفترض نحو 10 ساعات أسبوعياً على الرسائل والبريد والمواعيد، يتولى ايكو قرابة ربعها.",
+    perMonth: "شهريًا",
+    roiNote: "سعر باقة Solo",
+    note: "يفترض هذا التقدير أنك تقضي 10 ساعات أسبوعيًا في متابعة الرسائل والبريد وتنظيم المواعيد، وأن إيكو يتولّى ربع هذا العمل.",
   },
   pricing: {
-    title: "اختر الخطة التي تناسبك.",
-    month: "شهرياً",
+    title: "اختر الباقة التي تناسب يومك.",
+    month: "شهريًا",
     cta: "ابدأ على واتساب",
-    recommended: "موصى به",
+    recommended: "نوصي بها",
     plans: [
       {
         name: "Solo",
         price: "$20",
-        audience: "ايكو هو مساعدك.",
+        audience: "إيكو مساعدك التنفيذي الشخصي.",
         features: [
-          "تنبيهات عاجلة وتقارير PDF",
-          "الاجتماعات والبريد والتذكيرات من المحادثة",
-          "الرسائل الصوتية والصور",
-          "حساب بريد وتقويم واحد",
-          "استخدام للمساعد بقيمة 4 دولارات شهرياً مشمول",
+          "تنبيهات عاجلة وموجزات بصيغة PDF",
+          "إدارة الاجتماعات والبريد والتذكيرات من واتساب",
+          "رسائل صوتية وصور",
+          "ربط حساب واحد للبريد والتقويم",
+          "رصيد شهري بقيمة 4 دولارات لاستخدام إيكو",
         ],
       },
       {
         name: "Delegate",
         price: "$100",
-        audience: "ايكو ومعه مساعدك البشري.",
+        audience: "إيكو يعمل معك ومع مساعدك.",
         features: [
-          "كل ما في Solo",
-          "كلّف مساعدك بالمهام من المحادثة نفسها",
-          "مركز تحكم على الويب للمهام والتنبيهات والنشاط",
-          "تعليمات دائمة للتقارير والتنبيهات وأسلوب المحادثة",
-          "10 حسابات بريد وتقويم",
-          "استخدام للمساعد بقيمة 20 دولاراً شهرياً مشمول",
+          "كل مزايا باقة Solo",
+          "إسناد المهام إلى مساعدك من المحادثة نفسها",
+          "لوحة مشتركة على الويب لمتابعة المهام والتنبيهات وآخر الأنشطة",
+          "تعليمات خاصة بك للموجزات والتنبيهات والردود",
+          "ربط ما يصل إلى 10 حسابات للبريد والتقويم",
+          "رصيد شهري بقيمة 20 دولارًا لاستخدام إيكو",
         ],
       },
     ],
-    note: "يُحتسب الاستخدام الذي يتجاوز الرصيد المشمول بسعر التكلفة في فاتورتك التالية. يمكنك تفعيل حد للاستخدام من الإعدادات في أي وقت، والإلغاء متاح في أي وقت من بوابة الفوترة.",
+    note: "إذا تجاوزت رصيدك الشهري، نضيف تكلفة الاستخدام الإضافي إلى فاتورتك التالية من دون أي هامش ربح. يمكنك تحديد سقف للاستخدام من الإعدادات أو إلغاء اشتراكك في أي وقت من بوابة الفوترة.",
   },
   faq: {
-    title: "الأسئلة الشائعة",
+    title: "أسئلة شائعة",
     items: [
-      { q: "كيف أبدأ؟", a: `راسل ايكو على واتساب على الرقم ${phone}. ستصلك رسالة برابط آمن تختار منها خطتك وتربط واتساب وبريدك وتقويمك، خلال دقائق.` },
-      { q: "ما الفرق بين Solo وDelegate؟", a: "في Solo يكون ايكو مساعدك: يراقب نيابةً عنك وينجز ما تطلبه. وفي Delegate تدعو أيضاً مساعدك البشري: تكلّفه بالمهام من محادثة واتساب نفسها، ويعمل من مساحة عمل خاصة به في ايكو، وتتابع أنت كل شيء من مركز التحكم على الويب." },
-      { q: "هل يراسل ايكو الآخرين نيابةً عني؟", a: "لا. لا يرد ايكو تلقائياً على جهات اتصالك. ينبّهك عند وصول ما يهم، ولا يرسل رسائل البريد أو الدعوات إلا عندما تطلب ذلك." },
-      { q: "كيف تُعامل بياناتي؟", a: "ايكو متوافق مع اللائحة العامة لحماية البيانات (GDPR). يتصل عبر منصة واتساب الرسمية من Meta وتسجيل الدخول الآمن لحسابات Google وMicrosoft، ولا يبيع بياناتك أو يستخدمها لتدريب الذكاء الاصطناعي، ويحذفها متى طلبت. يمكنك فصل أي حساب في أي وقت." },
+      {
+        q: "كيف أبدأ؟",
+        a: "راسل إيكو على واتساب على الرقم ⁦+1 281-944-5450⁩. سيصلك رابط آمن لاختيار باقتك وربط واتساب وبريدك الإلكتروني وتقويمك. لن يستغرق الأمر سوى بضع دقائق.",
+      },
+      {
+        q: "ما الفرق بين باقتَي Solo وDelegate؟",
+        a: "في باقة Solo يتابع إيكو رسائلك وينفّذ طلباتك. ومع Delegate يمكنك أيضًا دعوة مساعدك ومنحه مساحة عمل خاصة به. أسند إليه المهام من واتساب وتابع تقدّمه من اللوحة المشتركة.",
+      },
+      {
+        q: "هل يردّ إيكو على الرسائل نيابةً عني؟",
+        a: "لا يردّ إيكو تلقائيًا على أحد في واتساب. تصلك التنبيهات على الخاص، ولا يرسل إيكو بريدًا إلكترونيًا أو دعوة اجتماع إلا بطلب منك.",
+      },
+      {
+        q: "كيف يحمي إيكو بياناتي؟",
+        a: "يستخدم إيكو منصة واتساب الرسمية من ميتا، ويربط حسابات جوجل ومايكروسوفت عبر تسجيل دخول آمن. نلتزم باللائحة العامة لحماية البيانات، ولا نبيع بياناتك أو نستخدمها لتدريب الذكاء الاصطناعي. نحذف بياناتك متى طلبت، ويمكنك فصل أي حساب في أي وقت.",
+      },
     ],
   },
-  final: {
-    title: "لا تُبقِ أحداً في الانتظار.",
-  },
+  final: { title: "لا تترك أحدًا ينتظر ردّك." },
   contact: {
     title: "تواصل معنا",
     name: "الاسم",
@@ -685,17 +671,16 @@ const ar: typeof en = {
     failed: "حدث خطأ ما. يرجى المحاولة مرة أخرى بعد دقيقة.",
   },
   footer: {
-    tagline: "مساعدك التنفيذي الذكي في واتساب.",
+    tagline: "مساعدك التنفيذي بالذكاء الاصطناعي على واتساب.",
     product: "المنتج",
     company: "الشركة",
-    legal: "قانوني",
+    contact: "تواصل معنا",
+    legal: "الشؤون القانونية",
     privacy: "سياسة الخصوصية",
     terms: "شروط الخدمة",
     dataDeletion: "حذف البيانات",
   },
 };
-
 export const translations = { en, ar };
-
 export type Locale = keyof typeof translations;
 export type Translation = typeof en;

@@ -1,0 +1,354 @@
+@media (max-width: 860px) {
+  :root {
+    --space: 65px;
+    --t-h2: clamp(40px, 6.5vw, 55px);
+  }
+  .logo {
+    font-size: 30px;
+  }
+  nav {
+    height: 66px;
+    gap: 0;
+  }
+  nav.wrap,
+  .hero .wrap {
+    width: 89%;
+  }
+  nav ul {
+    gap: 0;
+  }
+  nav .btn.sm {
+    font-size: 14px;
+  }
+  .hero .wrap {
+    padding-block: 6vw;
+  }
+  .sub {
+    font-size: 15px;
+    margin: 24px 0;
+  }
+  .hero .btn {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .hero .btn {
+    padding-inline: 14px;
+  }
+  .works {
+    font-size: 13px;
+  }
+  .section-title {
+    margin-bottom: 28px;
+  }
+  .section-title img {
+    width: 20%;
+  }
+  .feat,
+  .faq-sec .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: stretch;
+  }
+  .side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+  }
+  .side > div + div {
+    margin: 0;
+  }
+  .side h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  .side button {
+    font-size: 16px;
+    padding: 12px;
+  }
+  .pane > p {
+    font-size: 22px;
+    min-height: auto;
+  }
+  .calc-sec .wrap {
+    grid-template-columns: 26% 1fr;
+    gap: 4%;
+  }
+  .calc-sec h2 {
+    font-size: 38px;
+    margin-bottom: 28px;
+  }
+  .stats b {
+    font-size: 4.5vw;
+  }
+  .stats small,
+  .stats span {
+    font-size: 13px;
+  }
+  .calc-top label {
+    font-size: 16px;
+  }
+  .calc .note {
+    font-size: 14px;
+  }
+  .cc .section-title {
+    margin-bottom: 30px;
+  }
+  .cc .section-title h2 {
+    font-size: 5.05vw;
+  }
+  .priv .wrap {
+    grid-template-columns: 29% 1fr;
+    gap: 5%;
+  }
+  .priv ul {
+    margin-top: 24px;
+  }
+  .priv li {
+    font-size: 16px;
+    padding: 12px 0;
+  }
+  .priv h2 {
+    font-size: 4vw;
+  }
+  .plans {
+    margin: 50px 0 28px;
+  }
+  .plan {
+    padding: 32px 20px 23px;
+  }
+  .plan li {
+    gap: 8px;
+  }
+  .plan .btn {
+    font-size: 15px;
+    padding-inline: 10px;
+  }
+  .rb {
+    font-size: 14px;
+  }
+  .final h2 {
+    font-size: 5.7vw;
+  }
+  .final img {
+    width: 44%;
+  }
+  .final .wrap > div {
+    padding-block: 46px;
+  }
+  .final-contact {
+    font-size: 17px;
+  }
+}
+@media (max-width: 700px) {
+  :root {
+    --space: 54px;
+    --t-h2: clamp(38px, 9vw, 55px);
+  }
+  .logo {
+    font-size: 26px;
+    gap: 0.2em;
+  }
+  .btn.sm {
+    padding: 0.82em 1em;
+  }
+  .hero .wrap {
+    padding: 48px 0 0;
+    align-items: center;
+    text-align: center;
+    width: 93%;
+  }
+  .hero h1 {
+    font-size: 9.5vw;
+    width: 100%;
+    line-height: 1.025;
+  }
+  [dir="rtl"] .hero h1 {
+    font-size: 8vw;
+  }
+  .sub {
+    font-size: clamp(16px, 4.1vw, 19px);
+    max-width: 93%;
+    margin: 26px auto 22px;
+    text-wrap: pretty;
+  }
+  .hero .btn {
+    font-size: clamp(15px, 4.2vw, 18px);
+  }
+  .works {
+    margin-top: 22px;
+    gap: 12px;
+  }
+  .works .icons {
+    gap: 0.8em;
+  }
+  .works img {
+    width: 2.05em;
+  }
+  .section-title img {
+    width: 26%;
+    margin: 0;
+  }
+  .section-title {
+    gap: 10px;
+  }
+  .side {
+    gap: 12px;
+  }
+  .side h3 {
+    font-size: 14px;
+  }
+  .side button {
+    font-size: 15px;
+    gap: 8px;
+    padding: 10px 6px;
+  }
+  .side button svg:last-child {
+    display: none;
+  }
+  .pane > p {
+    font-size: 21px;
+    line-height: 1.26;
+    margin-bottom: 19px;
+  }
+  .thread {
+    font-size: 15px;
+  }
+  .vn {
+    min-width: 0;
+  }
+  .thread {
+    padding: 12px 17px;
+  }
+  .thread .b {
+    max-width: 95%;
+    padding: 8px 10px;
+  }
+  .calc-sec .wrap,
+  .priv .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+  .calc-sec .wrap img {
+    width: 42%;
+  }
+  .calc-sec h2,
+  .priv h2 {
+    text-align: center;
+    font-size: clamp(30px, 8.5vw, 48px);
+  }
+  .stats b {
+    font-size: 7.2vw;
+  }
+  .stats div {
+    padding-inline-start: 12px;
+  }
+  .stats small {
+    font-size: 12px;
+  }
+  .stats {
+    margin-top: 17px;
+  }
+  .stats div {
+    padding-block: 18px 0;
+  }
+  .calc .note {
+    margin-top: 18px;
+  }
+  .cc .section-title {
+    text-align: center;
+    flex-direction: column-reverse;
+    gap: 25px;
+    margin-bottom: 18px;
+  }
+  .cc .section-title h2 {
+    font-size: 7.25vw;
+  }
+  .cc .section-title img {
+    width: 50%;
+  }
+  .priv .art {
+    width: 45%;
+  }
+  .seal {
+    margin-top: 26px;
+  }
+  .seal i {
+    width: 53px;
+    height: 53px;
+    font-size: 13px;
+  }
+  .plans {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    margin: 38px auto 26px;
+    max-width: 430px;
+  }
+  .plan {
+    padding: 27px;
+  }
+  .amt {
+    margin: 16px 0 20px;
+  }
+  .plan ul {
+    padding: 18px 0 8px;
+  }
+  .plans-note {
+    font-size: 14px;
+  }
+  .faq summary {
+    font-size: 18px;
+    padding: 19px 0;
+  }
+  .faq details p {
+    font-size: 16px;
+    padding-inline-end: 20px;
+  }
+  .final {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+  .final img {
+    position: static;
+    width: 77%;
+    align-self: flex-start;
+    margin-top: -32px;
+    z-index: -1;
+  }
+  .final .wrap > div {
+    width: 100%;
+    padding: 54px 0 0;
+  }
+  .final h2 {
+    font-size: 10.2vw;
+    margin: 0 auto 26px;
+  }
+}
+@media (max-width: 390px) {
+  .hero .btn {
+    padding-inline: 10px;
+  }
+  .side button {
+    font-size: 14px;
+  }
+  .side button .mark {
+    width: 19px;
+  }
+  .side h3 {
+    font-size: 13px;
+  }
+}
+@media (max-width: 860px) {
+  .voice .vn i {
+    max-width: 24vw;
+  }
+}
+@media (max-width: 355px) {
+  .side button svg {
+    display: none;
+  }
+  .stats b {
+    font-size: 6.8vw;
+  }
+}

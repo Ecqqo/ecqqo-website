@@ -16,7 +16,9 @@ export function Calculator() {
       <div className="calc-top">
         <label htmlFor="rate">{t.calculator.rate}</label>
         <output htmlFor="rate">
-          <bdi dir="ltr">${number.format(rate)}/h</bdi>
+          <bdi dir="ltr">
+            ${number.format(rate)}/{t.calculator.hour}
+          </bdi>
         </output>
       </div>
       <input
@@ -32,17 +34,26 @@ export function Calculator() {
       <div className="stats" aria-live="polite">
         <div>
           <span>{t.calculator.hoursBack}</span>
-          <b><bdi dir="ltr">{number.format(hoursBack)}h</bdi></b>
+          <b>
+            <bdi dir="ltr">
+              {number.format(hoursBack)}
+              {t.calculator.hours}
+            </bdi>
+          </b>
           <small>{t.calculator.perMonth}</small>
         </div>
         <div>
           <span>{t.calculator.value}</span>
-          <b><bdi dir="ltr">${number.format(value)}</bdi></b>
+          <b>
+            <bdi dir="ltr">${number.format(value)}</bdi>
+          </b>
           <small>{t.calculator.perMonth}</small>
         </div>
         <div>
           <span>{t.calculator.roi}</span>
-          <b className="roi"><bdi dir="ltr">{number.format(value / soloPrice)}×</bdi></b>
+          <b className="roi">
+            <bdi dir="ltr">{number.format(value / soloPrice)}×</bdi>
+          </b>
           <small>{t.calculator.roiNote}</small>
         </div>
       </div>

@@ -10,6 +10,10 @@ import "@fontsource-variable/bricolage-grotesque/opsz.css";
 import "@fontsource-variable/hanken-grotesk";
 import "@fontsource-variable/noto-sans-arabic";
 import "./styles.css";
+import "./edition.css";
+import "./mobile.css";
+import "./examples.css";
+import "./compare.css";
 
 const pages: Record<string, () => React.JSX.Element> = {
   "/privacy": Privacy,
